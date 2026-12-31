@@ -48,11 +48,14 @@
     "ipcheck": "0.1.0",
     "minimist": "1.2.8",
     "multiparty": "4.3.0",
-    "node-forge": "1.4.4",
+    "node-forge": "1.7.0",
     "otplib": "13.4.1",
     "ua-client-hints-js": "0.1.2",
-    "ua-parser-js": "1.0.40",
-    "ws": "8.23.2"
+    "ua-parser-js": "1.0.42",
+    "ws": "8.23.4"
+  },
+  "overrides": {
+    "express-ws": { "ws": "7.5.16" }
   },
   "engines": {
     "node": ">=22.21.1"
