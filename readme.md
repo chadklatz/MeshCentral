@@ -1,5 +1,7 @@
 # MeshCentral
 
+> **Experimental security dependency lab — not production-ready.** This downstream branch tests dependency pin updates against upstream MeshCentral 1.3.3. It is not an official MeshCentral release. See [lab notes](LAB_SECURITY.md) for scope, test evidence, and limitations. Do not deploy or expose an instance based on this branch.
+
 ## Table of Contents
 
 [About](#about)
