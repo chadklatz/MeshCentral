@@ -538,16 +538,17 @@ function CreateMeshCentralServer(config, args) {
                 else if (obj.fs.existsSync(obj.path.join(__dirname, 'winservice.js'))) { serviceFilePath = obj.path.join(__dirname, 'winservice.js'); }
                 if (serviceFilePath == null) { console.log('Unable to find winservice.js'); return; }
 
-                const svc = new obj.service({ name: 'MeshCentral', description: 'MeshCentral Remote Management Server', script: servicepath, env: env, wait: 2, grow: 0.5 });
+                const svc = new obj.service({ name: 'MeshCentral', description: 'MeshCentral Remote Management Server', script: obj.args.restart ? serviceFilePath : servicepath, env: env, wait: 2, grow: 0.5 });
+                if (obj.args.restart == true) { return require('./winservice-restart')(svc); }
                 svc.on('install', function () { console.log('MeshCentral service installed.'); svc.start(); });
                 svc.on('uninstall', function () { console.log('MeshCentral service uninstalled.'); process.exit(); });
                 svc.on('start', function () { console.log('MeshCentral service started.'); process.exit(); });
-                svc.on('stop', function () { console.log('MeshCentral service stopped.'); if (obj.args.stop) { process.exit(); } if (obj.args.restart) { console.log('Holding 5 seconds...'); setTimeout(function () { svc.start(); }, 5000); } });
+                svc.on('stop', function () { console.log('MeshCentral service stopped.'); if (obj.args.stop) { process.exit(); } });
                 svc.on('alreadyinstalled', function () { console.log('MeshCentral service already installed.'); process.exit(); });
                 svc.on('invalidinstallation', function () { console.log('Invalid MeshCentral service installation.'); process.exit(); });
 
                 if (obj.args.xinstall == true) { try { svc.install(); } catch (ex) { logException(ex); } }
-                if (obj.args.stop == true || obj.args.restart == true) { try { svc.stop(); } catch (ex) { logException(ex); } }
+                if (obj.args.stop == true) { try { svc.stop(); } catch (ex) { logException(ex); } }
                 if (obj.args.start == true) { try { svc.start(); } catch (ex) { logException(ex); } }
                 if (obj.args.xuninstall == true) { try { svc.uninstall(); } catch (ex) { logException(ex); } }
                 return;
